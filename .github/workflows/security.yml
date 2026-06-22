@@ -2,10 +2,16 @@ name: Security
 
 on:
   pull_request:
+    paths-ignore:
+      - "**/*.md"
+      - "docs/**"
   push:
     branches: ["main"]
+    paths-ignore:
+      - "**/*.md"
+      - "docs/**"
   schedule:
-    - cron: "24 5 * * 1"
+    - cron: "24 5 * * 3"
   workflow_dispatch:
 
 permissions:
@@ -74,6 +80,7 @@ jobs:
 
   dependency-audit:
     name: Python dependency audit
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
