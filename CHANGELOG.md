@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-06-22
+
+- Updated the GitHub Actions security workflow from `actions/checkout@v6` to `actions/checkout@v7` to stay current with the upstream action and its safer pull request checkout defaults.
+
 ## 2026-05-17
 
 - Added Dependabot configuration for pinned Python dependencies and GitHub Actions.
