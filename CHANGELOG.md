@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-06-29
+
+- Removed the direct `numpy` runtime dependency from `requirements.txt` because the application code does not import or use it explicitly. The repo still relies on transitive dependency resolution from packages such as `pandas` and `pvlib`.
+
 ## 2026-06-22
 
 - Updated the GitHub Actions security workflow from `actions/checkout@v6` to `actions/checkout@v7` to stay current with the upstream action and its safer pull request checkout defaults.
