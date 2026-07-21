@@ -1,4 +1,4 @@
-streamlit==1.57.0
-plotly==6.7.0
+streamlit==1.59.2
+plotly==6.9.0
 pandas==3.0.3
-pvlib==0.15.1
+pvlib==0.15.2
