@@ -793,6 +793,8 @@ def _render_summary(
             weather_mode=weather_text,
         )
     )
+    if current.weather_context.mode == "forecast":
+        st.caption(translate("summary.weather.attribution", language))
 
 
 def _render_pending_notice(

@@ -205,6 +205,11 @@ def test_translate_returns_spanish_and_english_values() -> None:
     )
     assert translate("sidebar.run_analysis", "en") == "Update analysis"
     assert translate("summary.whats_happening", "en") == "What is happening"
+    assert "Open-Meteo.com" in translate("summary.weather.attribution", "en")
+    assert "https://open-meteo.com/" in translate(
+        "summary.weather.attribution", "en"
+    )
+    assert "CC BY 4.0" in translate("summary.weather.attribution", "es")
 
 
 def test_current_language_defaults_to_spanish() -> None:

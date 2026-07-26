@@ -50,6 +50,10 @@ TRANSLATIONS: dict[LanguageCode, dict[str, str]] = {
         "summary.weather.forecast": "Clima real con Open-Meteo",
         "summary.weather.theoretical": "Cielo despejado teórico",
         "summary.weather.caption": "Ubicación resuelta: {location}. Modo de clima: {weather_mode}.",
+        "summary.weather.attribution": (
+            "Datos meteorológicos de "
+            "[Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0)"
+        ),
         "summary.glare_window": "Reflejo alto en: {window_list}",
         "summary.heat_window": "Calor alto en: {window_list}",
         "summary.section.timeline": "Evolución del día",
@@ -151,6 +155,10 @@ TRANSLATIONS: dict[LanguageCode, dict[str, str]] = {
         "summary.weather.forecast": "Real weather with Open-Meteo",
         "summary.weather.theoretical": "Theoretical clear sky",
         "summary.weather.caption": "Resolved location: {location}. Weather mode: {weather_mode}.",
+        "summary.weather.attribution": (
+            "Weather data by "
+            "[Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0)"
+        ),
         "summary.glare_window": "High glare at: {window_list}",
         "summary.heat_window": "High heat at: {window_list}",
         "summary.section.timeline": "Day timeline",

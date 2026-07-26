@@ -229,6 +229,12 @@ Weights used in the MVP:
 - The app remains usable if weather lookups fail.
 - The interactive editor is a local Streamlit custom component shipped inside the repo.
 - The public UI supports both Spanish and English with an in-app language switch.
+- Third-party Python packages and external data-source attribution are summarized in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+
+## Data sources
+
+- **Open-Meteo** ([open-meteo.com](https://open-meteo.com/)): optional live weather and forecast data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). When forecast mode is used, the UI credits Open-Meteo with a link (for example: “Weather data by Open-Meteo.com (CC BY 4.0)”). See also https://open-meteo.com/en/licence.
+- **GeoNames** ([geonames.org](https://www.geonames.org/)): city/location data behind Open-Meteo’s geocoding API, also under a CC BY licence. Declared in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
 ## Streamlit Community Cloud deployment
 
