@@ -156,8 +156,7 @@ TRANSLATIONS: dict[LanguageCode, dict[str, str]] = {
         "summary.weather.theoretical": "Theoretical clear sky",
         "summary.weather.caption": "Resolved location: {location}. Weather mode: {weather_mode}.",
         "summary.weather.attribution": (
-            "Weather data by "
-            "[Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0)"
+            "Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0)"
         ),
         "summary.glare_window": "High glare at: {window_list}",
         "summary.heat_window": "High heat at: {window_list}",
