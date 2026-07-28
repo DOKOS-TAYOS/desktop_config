@@ -2,14 +2,8 @@ name: Security
 
 on:
   pull_request:
-    paths-ignore:
-      - "**/*.md"
-      - "docs/**"
   push:
     branches: ["main"]
-    paths-ignore:
-      - "**/*.md"
-      - "docs/**"
   schedule:
     - cron: "24 5 * * 3"
   workflow_dispatch:
@@ -106,3 +100,41 @@ jobs:
 
       - name: Audit installed dependency environment
         run: .venv/bin/python -m pip_audit --local
+
+  required-pr-ci:
+    name: ${{ github.event_name == 'pull_request' && 'required-pr-ci' || 'push-ci-summary' }}
+    if: ${{ always() }}
+    needs:
+      - dependency-review
+      - python-quality
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Validate required jobs
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          DEPENDENCY_REVIEW_RESULT: ${{ needs['dependency-review'].result }}
+          PYTHON_QUALITY_RESULT: ${{ needs['python-quality'].result }}
+        run: |
+          set -euo pipefail
+
+          if [[ "${EVENT_NAME}" == "pull_request" ]]; then
+            if [[ "${DEPENDENCY_REVIEW_RESULT}" != "success" ]]; then
+              echo "Required job dependency-review finished with '${DEPENDENCY_REVIEW_RESULT}', expected success."
+              exit 1
+            fi
+          else
+            if [[ "${DEPENDENCY_REVIEW_RESULT}" != "success" && "${DEPENDENCY_REVIEW_RESULT}" != "skipped" ]]; then
+              echo "Required job dependency-review finished with '${DEPENDENCY_REVIEW_RESULT}', expected success or skipped."
+              exit 1
+            fi
+          fi
+
+          if [[ "${PYTHON_QUALITY_RESULT}" != "success" ]]; then
+            echo "Required job python-quality finished with '${PYTHON_QUALITY_RESULT}', expected success."
+            exit 1
+          fi
+
+          echo "All required jobs passed."
