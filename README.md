@@ -1,3 +1,7 @@
+> [!IMPORTANT]
+> **Frozen / unmaintained repository.**
+> This project is no longer maintained and is kept online only for its existing Streamlit deployment.
+
 # SunSetup Planner
 
 SunSetup Planner is a Streamlit app that helps people who work or study in front of a screen decide where to place a desk and monitor inside a room to reduce probable screen glare, direct solar heat, and poor daylight ergonomics.
