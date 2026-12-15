@@ -86,33 +86,37 @@ This is a planning tool, not a scientific certification. A result is most useful
 
 ## Quick start
 
-### Local run
+Install Git and Python 3.12. Run the commands from a terminal.
 
-```bash
-python -m venv .venv
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-# Linux/macOS: source .venv/bin/activate
-pip install -r requirements.txt
-streamlit run streamlit_app.py
-```
-
-Recommended target runtime: Python 3.11+. The project was verified in this workspace with Python 3.12 and keeps the code compatible with Python 3.11 features.
-
-For local development, install the development tools as well:
-
-```bash
-pip install -r requirements-dev.txt
-```
-
-If you are on Windows PowerShell, a typical first run looks like this:
+### Windows PowerShell
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-streamlit run streamlit_app.py
+git clone https://github.com/DOKOS-TAYOS/desktop_config.git
+Set-Location desktop_config
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run streamlit_app.py
 ```
 
+### Linux Bash
+
+```bash
+git clone https://github.com/DOKOS-TAYOS/desktop_config.git
+cd desktop_config
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m streamlit run streamlit_app.py
+```
+
+Use the local URL printed by Streamlit. Stop the server with Ctrl+C.
+
+### First comparison
+
+For a fictional study room, choose a city or enter coordinates manually. Set a rectangular room with a window on the west wall, place a desk near it and turn the monitor toward the window. Choose a summer date and select **Update analysis**. Compare the daily risk timeline and current layout with the recommended variant. Move the desk sideways in the editor and run the analysis again to compare the scores.
+
+Solar position and the clear-sky fallback are calculated locally. City lookup and optional live weather can use external providers, including Open-Meteo. The scores are heuristic planning estimates and do not simulate detailed optical reflections.
+
+For development, install tools in the same environment with `python -m pip install -r requirements-dev.txt` after activating it.
 ### Run tests
 
 ```bash
